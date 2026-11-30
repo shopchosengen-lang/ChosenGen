@@ -4,8 +4,8 @@
    ============================================================ */
 
 const CONFIG = {
-  whatsapp: "916383303375",            // country code + number, no "+" or spaces
-  phoneDisplay: "+91 63833 03375",
+  whatsapp: "4915216842158",           // country code + number, no "+" or spaces
+  phoneDisplay: "+49 1521 6842158",
   email: "Shop.chosengen@gmail.com",
   instagram: "https://www.instagram.com/chosengen.store/",
   instagramHandle: "@chosengen.store",

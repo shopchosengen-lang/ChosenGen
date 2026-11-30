@@ -29,3 +29,6 @@ python -m http.server 5173 --directory docs
 GitHub Pages serves the `docs/` folder on the `main` branch. To update the live site, commit and push to `main`, and it goes live in about a minute.
 `docs/CNAME` holds the custom domain (www.chosengen.shop). Don't delete it.
 `raw/` holds the original full-size Drive downloads. It isn't in git and isn't needed online.
+
+## WhatsApp catalogue
+`docs/catalog.csv` is a product feed for Meta Commerce Manager. It is live at https://www.chosengen.shop/catalog.csv. Commerce Manager can fetch it on a schedule, and the WhatsApp Business catalogue then updates from it. To rebuild it after editing PRODUCTS, ask Claude, or update the rows by hand.
