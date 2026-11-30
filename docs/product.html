@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChosenGen</title>
+  <meta name="theme-color" content="#0e4b3d">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="product.html">
+  <div id="site-header"></div>
+  <main id="pdp"></main>
+  <section class="section">
+    <div class="section-head"><div><p class="eyebrow">You may also like</p><h2>Complete the look</h2></div><a href="shop.html" class="link-u">Shop all</a></div>
+    <div class="grid" id="related"></div>
+  </section>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="x" id="lb-close" aria-label="Close">×</button><div class="lightbox__scroll" id="lb-body"></div></div>
+  <div id="site-footer"></div>
+  <script src="assets/app.js"></script>
+  <script>
+    window.pageInit = () => {
+      const id = new URLSearchParams(location.search).get("id");
+      const p = byId(id) || PRODUCTS[0];
+      document.title = `${p.name} — ${p.colour} | ChosenGen`;
+      let size = null, qty = 1;
+
+      const enquiryText = () =>
+        `Hi ChosenGen! I'd like to order:\n\n${p.name} (${p.colour})\nSize: ${size}\nQuantity: ${qty}\nPrice: ${money(p.price * qty)}\n\nLink: ${location.href}\n\nName:\nDelivery address:\nPincode:`;
+
+      document.getElementById("pdp").innerHTML = `
+      <div class="pdp">
+        <div class="pdp__gallery">
+          ${p.images.map((n, i) => `<button data-lb="${i}" aria-label="View image ${i + 1}"><img src="${img(p, n)}" alt="${esc(p.name)} — image ${i + 1}" ${i > 1 ? 'loading="lazy"' : ""}></button>`).join("")}
+        </div>
+        <div class="pdp__info">
+          <div class="pdp__sticky">
+            <nav class="crumbs"><a href="index.html">Home</a> / <a href="shop.html?c=${p.collection}">${COLLECTIONS[p.collection].short}</a> / ${esc(p.name)}</nav>
+            <div>
+              <h1>${esc(p.name)}</h1>
+              <p class="pdp__price" style="margin-top:10px">${money(p.price)} <span style="font-size:12px;color:var(--muted)">incl. taxes</span></p>
+            </div>
+            <div class="pdp__colour"><i style="background:${p.swatch}"></i>${esc(p.colour)}</div>
+            <p class="pdp__blurb">${esc(p.blurb)}</p>
+            <p class="pdp__verse">${esc(p.verse)}</p>
+            <div>
+              <div class="label"><span>Select size</span><span>Oversized fit</span></div>
+              <div class="sizes" id="sizes">${SIZES.map(s => `<button aria-pressed="false" data-size="${s}">${s}</button>`).join("")}</div>
+              <p class="size-msg" id="size-msg" aria-live="polite"></p>
+            </div>
+            <div class="buy-stack">
+              <div class="buy-row">
+                <div class="qty"><button id="q-" aria-label="Decrease quantity">−</button><span id="q">1</span><button id="q+" aria-label="Increase quantity">+</button></div>
+                <button class="btn btn--dark" id="add">Add to Bag</button>
+              </div>
+              <a class="btn btn--wa" id="wa" href="#" target="_blank" rel="noopener">${ICONS.wa} Enquire on WhatsApp</a>
+              <a class="btn btn--line" id="mail" href="#">${ICONS.mail} Enquire by Email</a>
+              <p class="pdp__note">No online payment yet — we’ll confirm your order, delivery & payment personally.</p>
+            </div>
+            <div class="charity-chip"><b>25%</b><span>of profits from this tee go to charity — His Love, Our Mission.</span></div>
+            <div class="acc">
+              <details open><summary>Details</summary><div><ul>
+                <li>Oversized, dropped-shoulder fit</li>
+                <li>Ribbed crew neck</li>
+                <li>Printed artwork — ${esc(p.verse)}</li>
+                <li>Made in India</li>
+              </ul></div></details>
+              <details><summary>Size & Fit</summary><div>Designed for a relaxed, oversized look. For a closer fit, size down. Not sure? Message us on WhatsApp with your height and usual size and we’ll help.</div></details>
+              <details><summary>How to Order</summary><div>Choose your size and tap “Enquire on WhatsApp” or “Enquire by Email”. We’ll confirm availability, delivery charges and payment options. You can also add several tees to your bag and send them in one message.</div></details>
+              <details><summary>Care</summary><div>Wash inside out in cold water. Do not iron directly on the print. Dry in shade.</div></details>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+      const sizesEl = document.getElementById("sizes");
+      const msg = document.getElementById("size-msg");
+      const wa = document.getElementById("wa"), mail = document.getElementById("mail");
+      const refresh = () => {
+        wa.href = waLink(enquiryText());
+        mail.href = mailLink(`Order enquiry: ${p.name} (${p.colour})`, enquiryText());
+      };
+      const needSize = (e) => {
+        if (size) return false;
+        e && e.preventDefault();
+        msg.textContent = "Please select a size.";
+        sizesEl.classList.remove("shake"); void sizesEl.offsetWidth; sizesEl.classList.add("shake");
+        return true;
+      };
+      sizesEl.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-size]"); if (!b) return;
+        size = b.dataset.size; msg.textContent = "";
+        sizesEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        refresh();
+      });
+      document.getElementById("q-").onclick = () => { qty = Math.max(1, qty - 1); document.getElementById("q").textContent = qty; refresh(); };
+      document.getElementById("q+").onclick = () => { qty = Math.min(20, qty + 1); document.getElementById("q").textContent = qty; refresh(); };
+      document.getElementById("add").onclick = () => { if (!needSize()) addToBag(p.id, size, qty); };
+      wa.addEventListener("click", needSize);
+      mail.addEventListener("click", needSize);
+
+      // lightbox
+      const lb = document.getElementById("lightbox"), body = document.getElementById("lb-body");
+      body.innerHTML = p.images.map(n => `<img src="${img(p, n)}" alt="" loading="lazy">`).join("");
+      document.querySelector(".pdp__gallery").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-lb]"); if (!b) return;
+        lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+        body.children[+b.dataset.lb].scrollIntoView();
+      });
+      const close = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+      document.getElementById("lb-close").onclick = close;
+      document.addEventListener("keydown", e => e.key === "Escape" && close());
+
+      const rel = PRODUCTS.filter(x => x.id !== p.id).sort((a, b) => (b.collection === p.collection) - (a.collection === p.collection)).slice(0, 4);
+      document.getElementById("related").innerHTML = rel.map(cardHTML).join("");
+    };
+  </script>
+</body>
+</html>

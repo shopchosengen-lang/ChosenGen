@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — ChosenGen</title>
+  <meta name="description" content="Shop ChosenGen faith-inspired oversized tees.">
+  <meta name="theme-color" content="#0e4b3d">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="shop.html">
+  <div id="site-header"></div>
+  <main>
+    <div class="page-head">
+      <p class="eyebrow" id="shop-eyebrow">Shop</p>
+      <h1 id="shop-title">All Tees</h1>
+      <p id="shop-sub">Oversized, faith-inspired tees. Not just a tee — a purpose. 25% of profits go to charity.</p>
+    </div>
+    <nav class="filters" aria-label="Collections">
+      <a href="shop.html" data-c="">All</a>
+      <a href="shop.html?c=christmas" data-c="christmas">Christmas</a>
+      <a href="shop.html?c=faith" data-c="faith">Faith Essentials</a>
+      <span class="count" id="shop-count"></span>
+    </nav>
+    <div class="grid" id="shop-grid"></div>
+    <div style="height:80px"></div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/app.js"></script>
+  <script>
+    window.pageInit = () => {
+      const c = new URLSearchParams(location.search).get("c") || "";
+      const col = COLLECTIONS[c];
+      const list = col ? PRODUCTS.filter(p => p.collection === c) : PRODUCTS;
+      if (col) {
+        document.getElementById("shop-title").textContent = col.name;
+        document.getElementById("shop-sub").textContent = c === "christmas"
+          ? "Joy to the World. Tees made to carry the good news this season."
+          : "Everyday tees that carry the Word — He left the 99, and you are chosen.";
+        document.title = col.name + " — ChosenGen";
+      }
+      document.querySelectorAll(".filters a").forEach(a => a.classList.toggle("is-active", a.dataset.c === (col ? c : "")));
+      document.getElementById("shop-count").textContent = list.length + (list.length === 1 ? " style" : " styles");
+      document.getElementById("shop-grid").innerHTML = list.map(cardHTML).join("");
+    };
+  </script>
+</body>
+</html>

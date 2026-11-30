@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — ChosenGen</title>
+  <meta name="description" content="Order or ask a question — reach ChosenGen on WhatsApp, email or Instagram.">
+  <meta name="theme-color" content="#0e4b3d">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="contact.html">
+  <div id="site-header"></div>
+  <main>
+    <div class="page-head">
+      <p class="eyebrow">Contact</p>
+      <h1>Let’s talk</h1>
+      <p>Questions about sizing, an order, or bulk orders for your church or youth group? We reply personally.</p>
+    </div>
+
+    <section class="contact" id="contact-cards"></section>
+
+    <section class="section" id="how-to-order">
+      <div class="section-head reveal"><div><p class="eyebrow">No online payment yet</p><h2>How to order</h2></div></div>
+      <ol class="steps" style="margin:0">
+        <li class="reveal"><h3>Pick your tee</h3><p>Browse the shop and choose your size and quantity.</p></li>
+        <li class="reveal"><h3>Send an enquiry</h3><p>Tap “Enquire on WhatsApp” or “Enquire by Email” — your order details are filled in for you.</p></li>
+        <li class="reveal"><h3>We confirm</h3><p>We’ll confirm availability, delivery charges and share payment details.</p></li>
+        <li class="reveal"><h3>Wear the Word</h3><p>Your tee ships to you — and 25% of the profit goes to charity.</p></li>
+      </ol>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="section-head reveal" style="justify-content:center;text-align:center"><div><p class="eyebrow">Send us a message</p><h2>Quick enquiry</h2></div></div>
+      <form class="enquiry" id="enquiry">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="full">Tee (optional)<select name="tee" id="tee-select"><option value="">General question</option></select></label>
+        <label class="full">Message<textarea name="msg" required placeholder="Size, quantity, delivery city, or anything else…"></textarea></label>
+        <div class="btns full">
+          <button class="btn btn--wa" type="submit" value="wa">Send via WhatsApp</button>
+          <button class="btn btn--line" type="submit" value="mail">Send via Email</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/app.js"></script>
+  <script>
+    window.pageInit = () => {
+      document.getElementById("contact-cards").innerHTML = `
+        <div class="contact__card contact__card--green">
+          <p class="eyebrow" style="color:rgba(255,255,255,.7)">Fastest reply</p>
+          <h2>WhatsApp</h2>
+          <span class="val">${CONFIG.phoneDisplay}</span>
+          <p>Chat with us for orders, sizing and availability.</p>
+          <a class="btn btn--light" target="_blank" rel="noopener" href="${waLink("Hi ChosenGen! I have a question.")}">Chat on WhatsApp</a>
+        </div>
+        <div class="contact__card">
+          <p class="eyebrow">Email</p>
+          <h2>Write to us</h2>
+          <span class="val">${CONFIG.email}</span>
+          <p>For orders, bulk enquiries and collaborations.</p>
+          <a class="btn btn--line" href="mailto:${CONFIG.email}">Send an email</a>
+        </div>
+        <div class="contact__card" style="grid-column:1/-1">
+          <p class="eyebrow">Instagram</p>
+          <h2>${CONFIG.instagramHandle}</h2>
+          <p>New drops, lookbooks and the stories behind every design.</p>
+          <a class="btn btn--dark" target="_blank" rel="noopener" href="${CONFIG.instagram}">Follow us</a>
+        </div>`;
+      const sel = document.getElementById("tee-select");
+      PRODUCTS.forEach(p => sel.insertAdjacentHTML("beforeend", `<option>${esc(p.name)} — ${esc(p.colour)}</option>`));
+      document.getElementById("enquiry").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const text = `Hi ChosenGen!\n\nName: ${f.get("name")}\nPhone: ${f.get("phone") || "-"}\nTee: ${f.get("tee") || "General question"}\n\n${f.get("msg")}`;
+        if (e.submitter && e.submitter.value === "mail") location.href = mailLink("Enquiry from ChosenGen website", text);
+        else window.open(waLink(text), "_blank", "noopener");
+      });
+    };
+  </script>
+</body>
+</html>
