@@ -1,6 +1,6 @@
 # ChosenGen website
 
-A static storefront site: plain HTML, CSS and JS, with no build step. Everything that gets published is in `docs/`. It is hosted free on GitHub Pages at https://chosengen.shop.
+A static storefront site: plain HTML, CSS and JS, with no build step. Everything that gets published is in `docs/`. It is hosted free on GitHub Pages at https://www.chosengen.shop.
 
 ## Pages
 - `index.html`: home page with the Christmas hero, collections, the 25% charity section and the lookbook
@@ -27,5 +27,5 @@ python -m http.server 5173 --directory docs
 
 ## Publish
 GitHub Pages serves the `docs/` folder on the `main` branch. To update the live site, commit and push to `main`, and it goes live in about a minute.
-`docs/CNAME` holds the custom domain (chosengen.shop). Don't delete it.
+`docs/CNAME` holds the custom domain (www.chosengen.shop). Don't delete it.
 `raw/` holds the original full-size Drive downloads. It isn't in git and isn't needed online.
